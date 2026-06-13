@@ -26,7 +26,7 @@ type Transaction struct {
 
 type TransactionUseCase interface {
 	Deposit(ctx context.Context, walletID string, referenceID string, amount float64) (*Transaction, error)
-	Widthdraw(ctx context.Context, walletID string, referenceID string, balanceAfter float64) (*Transaction, error)
+	Widthdraw(ctx context.Context, walletID string, referenceID string, amount float64) (*Transaction, error)
 	History(ctx context.Context, walletID string) ([]*Transaction, error)
 	// Transfer(ctx context.Context, fromWalletID string, toWalletID string, referenceID string, amount float64) (*Transaction, error)
 }

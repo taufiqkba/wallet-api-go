@@ -6,6 +6,8 @@ import (
 	"os"
 	"time"
 
+	trxHTTP "github.com/taufiqkba/wallet-api/internal/transaction/delivery/http"
+	trxDomain "github.com/taufiqkba/wallet-api/internal/transaction/domain"
 	trxRepo "github.com/taufiqkba/wallet-api/internal/transaction/repository"
 	trxUC "github.com/taufiqkba/wallet-api/internal/transaction/usecase"
 	userHTTP "github.com/taufiqkba/wallet-api/internal/user/delivery/http"
@@ -75,6 +77,9 @@ func main() {
 	protected := http.NewServeMux()
 	protected.HandleFunc("GET /wallet/balance", trxHandler.Balance)
 	protected.HandleFunc("POST /wallet/deposit", trxHandler.Deposit)
+	protected.HandleFunc("POST /wallet/withdraw", trxHandler.Withdraw)
+	//protected.HandleFunc("POST /wallet/transfer", trxHandler.Transfer)
+	protected.HandleFunc("GET /wallet/transactions", trxHandler.History)
 	mux.Handle("/wallet/", auth.Middleware(protected))
 
 	log.Println("server running on :8080")

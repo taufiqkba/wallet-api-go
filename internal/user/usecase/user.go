@@ -15,16 +15,16 @@ import (
 
 type UserUseCase interface {
 	Register(ctx context.Context, name, email, password string) (*domain.User, error)
-	Login(ctxc context.Context, email, password string) (string, error)
+	Login(ctx context.Context, email, password string) (string, error)
 }
 
 type userUseCase struct {
 	userRepo       domain.UserRepository
-	walletUseCase  walletDomain.WalletUsecase
+	walletUseCase  walletDomain.CreateWalletUseCase
 	contextTimeout time.Duration
 }
 
-func NewUserUseCase(ur domain.UserRepository, wu walletDomain.WalletUsecase, timeout time.Duration) UserUseCase {
+func NewUserUseCase(ur domain.UserRepository, wu walletDomain.CreateWalletUseCase, timeout time.Duration) UserUseCase {
 	return &userUseCase{
 		userRepo:       ur,
 		walletUseCase:  wu,
@@ -64,7 +64,7 @@ func (u *userUseCase) Register(ctx context.Context, name, email, password string
 		return nil, err
 	}
 
-	err = u.walletUseCase.CreateWallet(ctx, user.ID)
+	_, err = u.walletUseCase.CreateWallet(ctx, user.ID)
 	if err != nil {
 		slog.ErrorContext(ctx, "user registered but failed to create wallet", "error", err.Error(), "user_id", user)
 		return nil, errors.New("user registered but failed to create wallet")

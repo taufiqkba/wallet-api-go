@@ -29,7 +29,7 @@ func (uc *walletUseCase) CreateWallet(ctx context.Context, userID string) (*doma
 		UserID:  userID,
 		Balance: 0,
 	}
-	return wallet, nil
+	return uc.walletRepo.CreateWallet(ctx, wallet)
 }
 
 func (uc *walletUseCase) GetWallet(ctx context.Context, walletID string) (*domain.Wallet, error) {
